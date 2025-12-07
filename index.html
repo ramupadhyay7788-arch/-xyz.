@@ -1,0 +1,948 @@
+<!doctype doctype>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Best Friend 💛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffeef8 0%, #e8d5f2 50%, #f5e6ff 100%);
+      min-height: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    /* Password Page Styles */
+    .password-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100%;
+      padding: 20px;
+      position: relative;
+    }
+
+    .password-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 50px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(232, 213, 242, 0.6);
+      text-align: center;
+      max-width: 450px;
+      width: 100%;
+      animation: fadeInScale 0.8s ease-out;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .password-card h1 {
+      font-size: 28px;
+      color: #9b59b6;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .password-card p {
+      color: #8e44ad;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #e8d5f2;
+      border-radius: 15px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    .password-input:focus {
+      outline: none;
+      border-color: #9b59b6;
+      box-shadow: 0 0 20px rgba(155, 89, 182, 0.3);
+    }
+
+    .password-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #9b59b6, #e8d5f2);
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .password-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(155, 89, 182, 0.4);
+    }
+
+    .error-message {
+      color: #e74c3c;
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .error-message.show {
+      opacity: 1;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .shake {
+      animation: shake 0.5s;
+    }
+
+    /* Main Container */
+    .main-container {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    .main-container.active {
+      display: block;
+    }
+
+    /* Navigation */
+    .nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 20px 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(232, 213, 242, 0.5);
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #ffeef8, #e8d5f2);
+      border: none;
+      border-radius: 20px;
+      color: #8e44ad;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(155, 89, 182, 0.3);
+      background: linear-gradient(135deg, #9b59b6, #e8d5f2);
+      color: white;
+    }
+
+    /* Page Styles */
+    .page {
+      display: none;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home Page */
+    .home-hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(232, 213, 242, 0.5);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .animated-text {
+      font-size: 42px;
+      font-weight: 700;
+      color: #8e44ad;
+      line-height: 1.4;
+      margin-bottom: 30px;
+    }
+
+    .animated-text .word {
+      display: inline-block;
+      opacity: 0;
+      animation: wordAppear 0.8s forwards;
+    }
+
+    @keyframes wordAppear {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px); }
+    }
+
+    .intro-text {
+      font-size: 18px;
+      color: #6c5b7b;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .main-btn {
+      padding: 15px 35px;
+      background: linear-gradient(135deg, #9b59b6, #e8d5f2);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 8px 25px rgba(155, 89, 182, 0.3);
+    }
+
+    .main-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(155, 89, 182, 0.5);
+    }
+
+    /* Floating Images */
+    .floating-container {
+      position: relative;
+      height: 400px;
+      margin: 40px 0;
+    }
+
+    .floating-image {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 15px 35px rgba(155, 89, 182, 0.4);
+      border: 4px solid white;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(-20px) translateX(10px); }
+      50% { transform: translateY(-10px) translateX(-10px); }
+      75% { transform: translateY(-25px) translateX(5px); }
+    }
+
+    .floating-image:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; animation-duration: 7s; }
+    .floating-image:nth-child(2) { top: 10%; left: 40%; animation-delay: 1s; animation-duration: 6s; }
+    .floating-image:nth-child(3) { top: 30%; left: 70%; animation-delay: 2s; animation-duration: 8s; }
+    .floating-image:nth-child(4) { top: 60%; left: 15%; animation-delay: 0.5s; animation-duration: 7.5s; }
+    .floating-image:nth-child(5) { top: 55%; left: 60%; animation-delay: 1.5s; animation-duration: 6.5s; }
+
+    /* Gallery Page */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3);
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(155, 89, 182, 0.5);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      background: rgba(155, 89, 182, 0.8);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: rgba(155, 89, 182, 1);
+      transform: rotate(90deg);
+    }
+
+    /* Letters Page */
+    .letters-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .letter-section {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 45px rgba(232, 213, 242, 0.5);
+      margin-bottom: 30px;
+      animation: slideIn 0.8s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .letter-section:nth-child(2) { animation-delay: 0.2s; }
+    .letter-section:nth-child(3) { animation-delay: 0.4s; }
+
+    .letter-section h2 {
+      font-size: 32px;
+      color: #9b59b6;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .letter-section p {
+      font-size: 17px;
+      color: #6c5b7b;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .cursive-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: #d4af37;
+      text-align: center;
+      margin: 50px 0;
+      text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.3);
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.3); }
+      50% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); }
+    }
+
+    .download-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 18px 45px;
+      background: linear-gradient(135deg, #d4af37, #f4e4b0);
+      border: none;
+      border-radius: 25px;
+      color: #6c5b7b;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 45px rgba(212, 175, 55, 0.6);
+    }
+
+
+
+    /* Floating Decorations */
+    .decoration {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+      animation: decorationFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes decorationFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(20px, -30px) rotate(90deg); }
+      50% { transform: translate(-15px, -20px) rotate(180deg); }
+      75% { transform: translate(25px, -35px) rotate(270deg); }
+    }
+
+    .decoration:nth-child(1) { top: 10%; left: 5%; animation-duration: 10s; }
+    .decoration:nth-child(2) { top: 20%; right: 10%; animation-duration: 12s; animation-delay: 2s; }
+    .decoration:nth-child(3) { top: 50%; left: 8%; animation-duration: 9s; animation-delay: 1s; }
+    .decoration:nth-child(4) { top: 70%; right: 15%; animation-duration: 11s; animation-delay: 3s; }
+    .decoration:nth-child(5) { bottom: 15%; left: 12%; animation-duration: 13s; }
+    .decoration:nth-child(6) { bottom: 25%; right: 8%; animation-duration: 10s; animation-delay: 1.5s; }
+
+    /* Story Page */
+    .story-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .story-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .story-header h1 {
+      font-size: 48px;
+      color: #9b59b6;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .story-gif {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(155, 89, 182, 0.4);
+      margin: 30px auto;
+      display: block;
+      border: 5px solid white;
+    }
+
+    .story-passage {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 45px;
+      border-radius: 25px;
+      box-shadow: 0 15px 45px rgba(232, 213, 242, 0.5);
+      margin-bottom: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-passage::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, #9b59b6, #e8d5f2);
+    }
+
+    .story-passage h3 {
+      font-size: 26px;
+      color: #9b59b6;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .story-passage p {
+      font-size: 17px;
+      color: #6c5b7b;
+      line-height: 2;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .story-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: #d4af37;
+      text-align: center;
+      margin: 40px 0;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      text-shadow: 1px 1px 3px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .password-card {
+        padding: 35px 25px;
+        margin: 10px;
+      }
+
+      .password-card h1 {
+        font-size: 22px;
+      }
+
+      .animated-text {
+        font-size: 24px;
+      }
+
+      .intro-text {
+        font-size: 15px;
+        padding: 0 10px;
+      }
+
+      .home-hero {
+        padding: 40px 15px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .gallery-item img {
+        height: 200px;
+      }
+
+      .floating-image {
+        width: 70px;
+        height: 70px;
+      }
+
+      .floating-container {
+        height: 250px;
+      }
+
+      .letter-section, .story-passage {
+        padding: 25px 20px;
+        margin-bottom: 20px;
+      }
+
+      .letter-section h2, .story-passage h3 {
+        font-size: 24px;
+      }
+
+      .letter-section p, .story-passage p {
+        font-size: 15px;
+        text-align: left;
+      }
+
+      .cursive-quote {
+        font-size: 28px;
+        padding: 20px 15px;
+      }
+
+      .story-quote {
+        font-size: 28px;
+        padding: 20px 15px;
+      }
+
+      .story-header h1 {
+        font-size: 32px;
+      }
+
+      .story-gif {
+        max-width: 100%;
+      }
+
+      .nav {
+        padding: 15px;
+        gap: 10px;
+      }
+
+      .nav-btn {
+        font-size: 13px;
+        padding: 10px 16px;
+      }
+
+      .main-btn {
+        padding: 12px 25px;
+        font-size: 14px;
+      }
+
+      .button-group {
+        gap: 12px;
+      }
+
+      .download-btn {
+        padding: 15px 30px;
+        font-size: 16px;
+      }
+
+      .modal-close {
+        top: 15px;
+        right: 15px;
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+      }
+
+      .decoration {
+        font-size: 25px !important;
+      }
+    }
+
+    /* Laptop/Desktop optimization */
+    @media (min-width: 1024px) {
+      .main-container {
+        padding: 30px 40px;
+      }
+
+      .home-hero {
+        padding: 80px 60px;
+      }
+
+      .animated-text {
+        font-size: 48px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .letter-section, .story-passage {
+        padding: 50px 60px;
+      }
+
+      .nav {
+        padding: 25px 40px;
+      }
+
+      .floating-image {
+        width: 140px;
+        height: 140px;
+      }
+
+      .floating-container {
+        height: 450px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Floating Decorations -->
+  <div class="decoration" style="font-size: 40px;">
+   💛
+  </div>
+  <div class="decoration" style="font-size: 35px;">
+   ✨
+  </div>
+  <div class="decoration" style="font-size: 45px;">
+   💫
+  </div>
+  <div class="decoration" style="font-size: 38px;">
+   🌸
+  </div>
+  <div class="decoration" style="font-size: 42px;">
+   ⭐
+  </div>
+  <div class="decoration" style="font-size: 36px;">
+   💜
+  </div><!-- Password Screen -->
+  <div id="passwordScreen" class="password-screen">
+   <div class="password-card">
+    <h1>Enter the Secret Best-Friend Password 💛</h1>
+    <p>Only the coolest besties know this one!</p><input type="password" id="passwordInput" class="password-input" placeholder="Type your magic word..."> <button onclick="checkPassword()" class="password-btn">Unlock the Magic ✨</button>
+    <div id="errorMessage" class="error-message">
+     Try again, buddyyy 😄
+    </div>
+   </div>
+  </div><!-- Main Container -->
+  <div id="mainContainer" class="main-container"><!-- Navigation -->
+   <nav class="nav"><button class="nav-btn" onclick="navigateTo('home')">Home</button> <button class="nav-btn" onclick="navigateTo('gallery')">Gallery</button> <button class="nav-btn" onclick="navigateTo('letters')">Letters</button> <button class="nav-btn" onclick="navigateTo('story')">Our Story</button>
+   </nav><!-- Home Page -->
+   <div id="homePage" class="page">
+    <div class="home-hero">
+     <div class="animated-text" id="animatedText"></div>
+     <p class="intro-text">Hey bestie! 💕 This little corner of the internet is dedicated to celebrating our amazing friendship. From late-night talks to spontaneous adventures, from shared laughs to comfortable silences – every moment with you is a treasure. You're not just my best friend; you're my chosen family, my partner in crime, and my favorite human. Thank you for being exactly who you are! 🌟</p>
+     <div class="button-group"><button class="main-btn" onclick="navigateTo('gallery')">📸 Open Gallery</button> <button class="main-btn" onclick="navigateTo('letters')">💌 Read Letters</button> <button class="main-btn" onclick="navigateTo('story')">📖 Our Friendship Story</button>
+     </div>
+    </div>
+    <div class="floating-container">
+    <img src="https://i.ibb.co/67b6cTr4/tenor.gif" class="floating-image" alt="Floating GIF 1">
+    <img src="https://i.ibb.co/wZ9CF9Zh/take-care-you-are-everything-to-me.gif" class="floating-image" alt="Floating GIF 2">
+    <img src="https://i.ibb.co/SwyR4Jvp/Whats-App-Image-2025-09-02-at-11-15-10-b70bbaba.jpg" class="floating-image" alt="Floating GIF 3">
+    <img src="https://i.ibb.co/PvPBBSfZ/tenor.gif" class="floating-image" alt="Floating GIF 4">
+    <img src="https://i.ibb.co/wZZF6Sv6/tenor-1.gif" class="floating-image" alt="Floating GIF 5">
+</div>
+   </div><!-- Gallery Page -->
+   <div id="galleryPage" class="page">
+    <h1 style="text-align: center; color: #9b59b6; font-size: 42px; margin-bottom: 30px;">Our Memory Gallery 📸</h1>
+    <div class="gallery-grid">
+     <div class="gallery-item" onclick="openModal('https://i.ibb.co/rKDXTWQh/15-anime-dance-girl-and-boy-usagif.gif')"><img src="https://i.ibb.co/rKDXTWQh/15-anime-dance-girl-and-boy-usagif.gif" alt="Memory 1">
+     </div>
+     <div class="gallery-item" onclick="openModal('https://i.ibb.co/G30gw82M/2f198dc24f638fc9f16776c8ebd183fd.gif')"><img src="https://i.ibb.co/G30gw82M/2f198dc24f638fc9f16776c8ebd183fd.gif" alt="Memory 2">
+     </div>
+     <div class="gallery-item" onclick="openModal('https://i.ibb.co/nqxs8MW6/love-couples.gif')"><img src="https://i.ibb.co/nqxs8MW6/love-couples.gif" alt="Memory 3">
+     </div>
+     <div class="gallery-item" onclick="openModal('https://i.ibb.co/gF43wgh5/tenor.gif')"><img src="https://i.ibb.co/gF43wgh5/tenor.gif" alt="Memory 4">
+     </div>
+     <div class="gallery-item" onclick="openModal('https://i.ibb.co/PvPBBSfZ/tenor.gif')"><img src="https://i.ibb.co/PvPBBSfZ/tenor.gif" alt="Memory 5">
+     </div>
+     <div class="gallery-item" onclick="openModal('https://i.ibb.co/wZZF6Sv6/tenor-1.gif')"><img src="https://i.ibb.co/wZZF6Sv6/tenor-1.gif" alt="Memory 6">
+     </div>
+     </div>
+    </div>
+   </div><!-- Letters Page -->
+   <div id="lettersPage" class="page">
+    <div class="letters-container">
+     <h1 style="text-align: center; color: #9b59b6; font-size: 42px; margin-bottom: 40px;">Letters to My Best Friend 💌</h1>
+     <div class="letter-section">
+      <h2>Pure Friendship 🤝</h2>
+      <p>In a world that constantly changes, our friendship remains my constant source of strength and joy. You've seen me at my best and my worst, yet you've never judged me. Instead, you've held my hand through every storm and celebrated with me through every victory. The trust we share is sacred – it's built on honesty, loyalty, and unconditional acceptance.</p>
+      <p>I can be completely myself around you, without any filters or pretense. Whether we're having deep conversations about life at 3 AM or just sitting in comfortable silence, every moment feels right. You understand my unspoken words, catch my random references, and laugh at my terrible jokes. That's the beauty of true friendship – it's effortless, genuine, and irreplaceable.</p>
+     </div>
+     <div class="cursive-quote">
+      "Some friendships feel like home."
+     </div>
+     <div class="letter-section">
+      <h2>Why You Matter 🌟</h2>
+      <p>You bring light into my life in ways you might not even realize. Your infectious laughter can turn my worst days around. Your wisdom guides me when I'm lost. Your kindness inspires me to be a better person. The world feels less scary knowing I have you by my side, ready to face anything together.</p>
+      <p>You've taught me the true meaning of friendship – it's not about being perfect, it's about being present. You show up for me, not just in the big moments, but in the small, everyday ones too. You remember the little things I mention in passing. You check in when you sense something's wrong. You celebrate my wins as if they were your own. That's why you matter so much to me.</p>
+     </div>
+     <div class="letter-section">
+      <h2>My Promise 💜</h2>
+      <p>I promise to always be there for you, no matter what life throws our way. I'll be your biggest cheerleader when you're chasing your dreams, your shoulder to cry on when things get tough, and your voice of reason when you need honest advice. I'll celebrate your successes without envy and support you through your failures without judgment.</p>
+      <p>I promise to be loyal, honest, and real with you – always. Our friendship deserves nothing less than complete authenticity. I'll protect our bond, cherish our memories, and create countless new ones with you. Distance may separate us at times, but it will never diminish what we have. You're stuck with me for life, bestie, because that's how long I plan on being your friend! 💛</p>
+     </div><button class="download-btn" onclick="downloadPage()">💾 Download This Gift</button>
+    </div>
+   </div><!-- Story Page -->
+   <div id="storyPage" class="page">
+    <div class="story-container">
+     <div class="story-header">
+      <h1>Our Friendship Story 📖</h1><img src="https://i.ibb.co/gF43wgh5/tenor.gif" alt="Friendship GIF" class="story-gif">
+     </div>
+     <div class="story-passage">
+      <h3>The Beginning of Something Beautiful ✨</h3>
+      <p>Do you remember when we first met? Who would have thought that a random encounter would blossom into one of the most meaningful relationships of our lives? From our very first conversation, something just clicked. It was like finding a missing puzzle piece I didn't even know I was looking for. The universe has a funny way of bringing the right people together at exactly the right time.</p>
+      <p>Those early days of our friendship were filled with exciting discoveries – realizing we had the same weird sense of humor, shared similar values, and could talk for hours about absolutely everything and nothing. Every hangout revealed new layers of compatibility, and before we knew it, you had become an essential part of my daily life. It's crazy how naturally our friendship grew, like a flower blooming in perfect conditions.</p>
+     </div>
+     <div class="story-passage">
+      <h3>Growing Together Through It All 🌱</h3>
+      <p>We've been through so much together – both the highs and lows. I'll never forget the adventures we've shared, the inside jokes that still make us laugh years later, and those deep 2 AM conversations that helped us understand ourselves better. You've been there through my biggest achievements and my most embarrassing moments (yes, we're never talking about THAT incident again 😅).</p>
+      <p>What makes our friendship special is how we've grown together while supporting each other's individual journeys. We've celebrated each other's successes genuinely, without a hint of jealousy. We've held space for each other during tough times, offering comfort without trying to fix everything. We've learned from each other, challenged each other, and become better humans because of this friendship. That's the mark of a truly transformative relationship.</p>
+     </div>
+     <div class="story-quote">
+      "Best friends are the family we choose for ourselves." 💕
+     </div>
+     <div class="story-passage">
+      <h3>Forever Friends, No Matter What 🌟</h3>
+      <p>As we continue on this journey called life, I'm so grateful to know that I have you by my side. We might take different paths, face new challenges, and evolve as individuals, but I'm confident our friendship will remain constant. Because what we have goes beyond convenience or proximity – it's a soul-deep connection that distance, time, or change can never break.</p>
+      <p>I can't wait to make more memories with you, share more laughs, create more inside jokes, and continue being each other's person through all of life's ups and downs. Years from now, we'll look back at these times with even more nostalgia and appreciation. We'll have new stories to tell and old ones to reminisce about. And through it all, our friendship will remain one of life's greatest blessings.</p>
+      <p>Thank you for being you, for accepting me as I am, and for making life infinitely more beautiful just by being in it. Here's to us – to our unbreakable bond, our endless adventures, and to many more years of being absolute best friends forever! Love you loads, bestie! 💛✨</p>
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal -->
+  <div id="modal" class="modal" onclick="closeModal()"><span class="modal-close" onclick="closeModal()">×</span> <img id="modalImage" class="modal-content" alt="Full size image">
+  </div>
+  <script>
+    // PASSWORD CONFIGURATION - Change "Diksha" to your desired password
+    const correctPassword = "krish";
+
+    // Check password function
+    function checkPassword() {
+      const input = document.getElementById('passwordInput');
+      const errorMsg = document.getElementById('errorMessage');
+      const passwordCard = document.querySelector('.password-card');
+
+      if (input.value === correctPassword) {
+        document.getElementById('passwordScreen').style.display = 'none';
+        document.getElementById('mainContainer').classList.add('active');
+        window.location.hash = '/home';
+        animateText();
+      } else {
+        errorMsg.classList.add('show');
+        passwordCard.classList.add('shake');
+        setTimeout(() => {
+          passwordCard.classList.remove('shake');
+          errorMsg.classList.remove('show');
+        }, 1000);
+      }
+    }
+
+    // Allow Enter key for password
+    document.getElementById('passwordInput')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkPassword();
+      }
+    });
+
+    // Text animation for home page
+    function animateText() {
+      const text = "You are the kind of best friend people pray for.";
+      const words = text.split(' ');
+      const container = document.getElementById('animatedText');
+      container.innerHTML = '';
+
+      words.forEach((word, index) => {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.textContent = word + ' ';
+        span.style.animationDelay = `${index * 0.3}s`;
+        container.appendChild(span);
+      });
+    }
+
+    // Navigation function
+    function navigateTo(page) {
+      window.location.hash = `/${page}`;
+    }
+    // Handle hash changes for routing
+    function handleRoute() {
+      const hash = window.location.hash.slice(2) || 'home';
+      
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      // Show current page
+      const currentPage = document.getElementById(`${hash}Page`);
+      if (currentPage) {
+        currentPage.classList.add('active');
+      }
+
+      // Update active nav button
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event?.target?.classList.add('active');
+
+      // Animate text on home page
+      if (hash === 'home') {
+        setTimeout(animateText, 100);
+      }
+    }
+
+    // Gallery modal functions
+    function openModal(imageSrc) {
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modalImage');
+      modal.classList.add('active');
+      modalImg.src = imageSrc;
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    // Close modal with ESC key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Download function for letters page
+    function downloadPage() {
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'best-friend-gift.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize routing
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('load', () => {
+      if (window.location.hash) {
+        handleRoute();
+      }
+    });
+
+    // Prevent modal image click from closing modal
+    document.getElementById('modalImage')?.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9aa2a65d852691ac',t:'MTc2NTA5NjExMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
